@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "file": "estate_sedan.glb",
+      "bytes": 176884,
+      "wheel_radius": 0.34,
+      "wheelbase": 2.86
+    },
+    {
+      "file": "vineyard_shuttle.glb",
+      "bytes": 175072,
+      "wheel_radius": 0.25,
+      "wheelbase": 1.92
+    },
+    {
+      "file": "oak_barrique.glb",
+      "bytes": 55640
+    },
+    {
+      "file": "terrace_bistro_set.glb",
+      "bytes": 60884
+    },
+    {
+      "file": "heritage_fountain.glb",
+      "bytes": 35100
+    },
+    {
+      "file": "architectural_bollard.glb",
+      "bytes": 20192
+    },
+    {
+      "file": "solar_pv_module.glb",
+      "bytes": 8624
+    },
+    {
+      "file": "vineyard_trellis_bay.glb",
+      "bytes": 21300
+    }
+  ]
+}

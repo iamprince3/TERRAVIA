@@ -1,0 +1,12 @@
+node_modules
+dist
+deliverables/*.zip
+test-results
+playwright-report
+.vite
+*.local
+
+__pycache__/
+*.pyc
+.env
+.env.*

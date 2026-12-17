@@ -1,0 +1,73 @@
+# TERRAVIA — Photorealistic Interactive Architectural Visualization
+
+**Developer:** Prince Kumar  
+**Reference Site:** Sula Vineyards, Nashik, Maharashtra, India  
+**Status:** Independent Architectural & Environmental Visualization Study (Not an official commercial website)
+
+---
+
+## Overview
+
+**TERRAVIA** is an interactive 3D architectural and environmental visualization web experience inspired by the landscape, topography, climate, and built vernacular of Sula Vineyards in the Sahyadri foothills of Nashik. Built with **React**, **TypeScript**, **Three.js / React Three Fiber**, **Drei**, **GSAP ScrollTrigger**, **Lenis**, and a **Python-authored Blender-compatible `.glb` & PBR texture pipeline**, TERRAVIA combines deterministic 11-scene cinematic storytelling with free exploration modes and a simulated sustainable architecture workspace.
+
+---
+
+## Preview
+
+![Aerial introduction from the TERRAVIA runtime](deliverables/screenshots/scene-01-aerial-intro.png)
+
+| Scene | Capture |
+| --- | --- |
+| Courtyard and vineyard terraces | [Courtyard](deliverables/screenshots/scene-03-courtyard-arrival.png) · [Terraces](deliverables/screenshots/scene-04-vineyard-terraces.png) |
+| Architecture | [Facade](deliverables/screenshots/scene-05-building-facade.png) · [Concept interior](deliverables/screenshots/scene-06-conceptual-interior.png) |
+| Lighting and environment | [Sunset terrace](deliverables/screenshots/scene-07-sunset-terrace-amphitheater.png) · [Solar overlays](deliverables/screenshots/scene-08-sustainable-solar-overlays.png) · [Golden hour](deliverables/screenshots/scene-09-golden-hour.png) · [Night](deliverables/screenshots/scene-10-night-lighting.png) · [Finale](deliverables/screenshots/scene-11-panoramic-finale.png) |
+| Operator views | [Engineering workspace](deliverables/screenshots/engineering-workspace.png) · [Mobile viewport](deliverables/screenshots/mobile-viewport.png) |
+
+[Download the cinematic walkthrough (WebM)](deliverables/recordings/terravia-cinematic-demo.webm).
+
+This is an independent study inspired by the site, not commissioned or endorsed by Sula Vineyards. Buildings and sustainability figures are conceptual, not survey or measured operating data.
+
+## Key Features
+
+- **11-Scene Scroll-Controlled Architectural Journey (Scenes 01–11):** Smooth, reversible Lenis + GSAP ScrollTrigger camera choreography from high aerial Sahyadri introduction (`01`) through courtyard arrival (`03`), vineyard terraces (`04`), elevation study (`05`), conceptual Tasting Pavilion interior walkthrough (`06`), sunset terrace & amphitheater (`07`), solar & rainwater visualization (`08`), golden-hour transformation (`09`), nocturnal illumination (`10`), and panoramic finale (`11`).
+- **6 Interactive Exploration Modes:** Cinematic Scroll, Drone Flight (`WASD` + `Q/E` + pointer look), Grounded Pedestrian Walk (`1.68 m` eye height with wall/water collision boundaries), Architectural Landmark Inspection (`7` selectable landmarks), Day / Night Solar Control (`05:30–22:30` + seasons), and 3D Environmental Visualization Overlays (solar heatmap, Nashik sun-path arc, rainwater runoff streams, drip irrigation blocks).
+- **Real-World Scale 3D Environment & GLB Library:** 1 unit = 1 meter terrain sculpted from shared deterministic math (`src/world/terrainMath.ts`), Gangapur-inspired western reservoir reflections, articulated `.glb` vehicles (`estate_sedan.glb`, `vineyard_shuttle.glb`) with curvature steering and true wheel rotation, instanced wind-swayed grapevine canopies and meadow grass, and conceptual interior spaces.
+- **Simulated Sustainable Engineering Workspace:** Interactive Nashik latitude (`19.9975° N`) solar PV generation, winery/hospitality electricity demand, interior daylight illuminance (`lux`), monsoon rainwater harvesting, and vineyard drip irrigation model—explicitly labeled as **simulated/conceptual** with documented formulas and units.
+- **Adaptive Graphics & Accessibility:** `Low`, `Medium`, `High`, and `Ultra` presets targeting smooth operation on an RTX 3050 6 GB laptop GPU, reduced-motion accessibility, fullscreen toggle, keyboard reset (`R`), and mobile-responsive touch controls.
+
+---
+
+## Installation & Execution
+
+```bash
+# 1. Install Node dependencies
+npm ci
+
+# 2. (Optional) Regenerate PBR textures and Blender-compatible GLB assets
+python scripts/generate_assets.py
+python scripts/validate_assets.py
+
+# 3. Start development server
+npm run dev
+
+# 4. Type-check and build optimized production bundle
+npm run build
+
+# 5. Preview production build locally
+npm run preview
+
+# 6. Run unit tests (Vitest) and end-to-end QA (Playwright)
+npm test
+npm run test:e2e
+```
+
+---
+
+## Project Documentation
+
+- [`docs/ARCHITECTURAL_REFERENCE.md`](docs/ARCHITECTURAL_REFERENCE.md) — Verified site context vs. conceptual reconstruction matrix
+- [`docs/ENGINEERING_CALCULATIONS.md`](docs/ENGINEERING_CALCULATIONS.md) — Formulas, units, and assumptions for simulated sustainability models
+- [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md) — System & rendering architecture diagrams
+- [`docs/ASSETS_AND_LICENSING.md`](docs/ASSETS_AND_LICENSING.md) — 3D `.glb` inventory, PBR texture sets, and attribution
+- [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) — Explicit scope boundaries and technical trade-offs
+- [`docs/FINAL_VALIDATION_REPORT.md`](docs/FINAL_VALIDATION_REPORT.md) — Post-build automated test & visual QA verification

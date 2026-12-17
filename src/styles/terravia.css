@@ -1,0 +1,879 @@
+:root {
+  --bg-stone: #161411;
+  --surface-glass: rgba(21, 19, 16, 0.72);
+  --surface-solid: rgba(24, 21, 18, 0.94);
+  --border-hairline: rgba(226, 206, 176, 0.16);
+  --text-primary: #f4efe6;
+  --text-secondary: #c9bfae;
+  --text-muted: #9b9181;
+  --accent-sand: #d8b989;
+  --accent-terracotta: #b86c49;
+  --accent-olive: #6f8f56;
+  --accent-water: #4ab6c7;
+  --font-serif: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-stone);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.terravia-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.terravia-canvas-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1;
+}
+
+/* Scroll Track for Cinematic Mode */
+.terravia-scroll-track {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.terravia-scroll-chapter {
+  height: 115vh;
+  width: 100%;
+}
+
+/* Loading Screen */
+.terravia-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at 50% 35%, #26211c 0%, #14120f 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.terravia-loader.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.terravia-loader-inner {
+  text-align: center;
+  max-width: 380px;
+  padding: 24px;
+}
+
+.terravia-loader-mark {
+  color: var(--accent-sand);
+  margin-bottom: 12px;
+}
+
+.terravia-loader-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  font-size: 1.9rem;
+  color: var(--text-primary);
+}
+
+.terravia-loader-sub {
+  margin: 8px 0 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.terravia-loader-bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border-radius: 99px;
+}
+
+.terravia-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-sand));
+  transition: width 0.25s ease;
+}
+
+.terravia-loader-pct {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top Minimal Navigation */
+.terravia-topbar {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+}
+
+.terravia-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.terravia-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  letter-spacing: 0.22em;
+  color: var(--text-primary);
+}
+
+.terravia-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-sand);
+}
+
+.terravia-mode-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.terravia-mode-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.terravia-mode-btn,
+.terravia-pill-btn,
+.terravia-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.terravia-mode-btn:hover,
+.terravia-pill-btn:hover,
+.terravia-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+}
+
+.terravia-mode-btn.is-active,
+.terravia-pill-btn.is-active,
+.terravia-icon-btn.is-active {
+  background: rgba(216, 185, 137, 0.16);
+  border-color: rgba(216, 185, 137, 0.4);
+  color: var(--accent-sand);
+}
+
+.terravia-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.terravia-quality-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  border-radius: 9px;
+  padding: 3px 8px;
+}
+
+.terravia-select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.terravia-select option {
+  background: #1d1a16;
+  color: var(--text-primary);
+}
+
+.terravia-fps {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* HUD Layer */
+.terravia-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.terravia-hud > * {
+  pointer-events: auto;
+}
+
+/* Right Chapter Spine */
+.terravia-chapter-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+}
+
+.terravia-chapter-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.terravia-chapter-label {
+  display: none;
+  font-size: 0.72rem;
+  color: var(--text-primary);
+}
+
+.terravia-chapter-dot:hover .terravia-chapter-label,
+.terravia-chapter-dot.is-active .terravia-chapter-label {
+  display: inline;
+}
+
+.terravia-chapter-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.terravia-chapter-dot.is-active {
+  background: rgba(216, 185, 137, 0.16);
+  color: var(--accent-sand);
+}
+
+.terravia-scroll-pct {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--accent-sand);
+  padding-right: 4px;
+}
+
+/* Architectural Context Card (Bottom Left) */
+.terravia-info-card {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  width: min(370px, calc(100vw - 36px));
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.terravia-info-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.terravia-kicker {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-sand);
+  margin-bottom: 3px;
+}
+
+.terravia-info-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.24rem;
+  color: var(--text-primary);
+}
+
+.terravia-collapse-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.terravia-info-body {
+  margin-top: 10px;
+}
+
+.terravia-info-sub {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.terravia-note-block {
+  margin-bottom: 8px;
+}
+
+.terravia-note-block p {
+  margin: 3px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.terravia-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.tag-verified {
+  background: rgba(111, 143, 86, 0.22);
+  color: #b7d79d;
+}
+
+.tag-conceptual {
+  background: rgba(184, 108, 73, 0.22);
+  color: #ebb092;
+}
+
+.terravia-disclaimer {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Bottom Center Mode Dock */
+.terravia-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: min(600px, calc(100vw - 32px));
+  transition: left 0.25s ease;
+}
+
+.has-drawer .terravia-dock {
+  display: none;
+}
+
+.terravia-dock-pill,
+.terravia-control-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 9px 14px;
+}
+
+.terravia-dock-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.terravia-mini-btn {
+  background: rgba(216, 185, 137, 0.18);
+  border: 1px solid rgba(216, 185, 137, 0.4);
+  color: var(--accent-sand);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.terravia-control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terravia-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.terravia-ctrl-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.terravia-preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.terravia-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.terravia-chip.is-active {
+  background: rgba(216, 185, 137, 0.2);
+  border-color: var(--accent-sand);
+  color: var(--accent-sand);
+}
+
+.terravia-slider {
+  width: 100%;
+  accent-color: var(--accent-sand);
+  cursor: pointer;
+}
+
+.terravia-touch-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.terravia-pad-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.terravia-pad-btn:active {
+  background: rgba(216, 185, 137, 0.26);
+}
+
+/* 3D Landmark Pins */
+.terravia-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid rgba(216, 185, 137, 0.35);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.terravia-pin.is-active {
+  background: var(--accent-sand);
+  color: #1a1612;
+}
+
+.terravia-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Engineering Workspace Slide-Over Drawer */
+.terravia-drawer {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  bottom: 16px;
+  width: min(540px, calc(100vw - 32px));
+  z-index: 40;
+  background: var(--surface-solid);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+}
+
+.terravia-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.terravia-sim-banner {
+  display: inline-block;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(184, 108, 73, 0.24);
+  color: #f3b596;
+  margin-bottom: 6px;
+}
+
+.terravia-drawer-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.32rem;
+}
+
+.terravia-drawer-sub {
+  margin: 3px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.terravia-drawer-body {
+  padding: 16px 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.terravia-eng-section h3,
+.terravia-chart-card h3,
+.terravia-assumptions h3 {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.terravia-slider-row {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.terravia-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.terravia-kpi {
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.terravia-kpi-icon {
+  color: var(--accent-sand);
+}
+
+.terravia-kpi-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.terravia-kpi-val {
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.terravia-kpi-meta {
+  font-size: 0.69rem;
+  color: var(--text-secondary);
+}
+
+.terravia-chart-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-hairline);
+}
+
+.terravia-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.terravia-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 0.68rem;
+}
+
+.leg-solar { color: #e4b054; }
+.leg-demand { color: #c86d4d; }
+.leg-rain { color: #4ab6c7; }
+.leg-irr { color: #8ab867; }
+
+.terravia-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.terravia-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.terravia-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  height: 118px;
+  align-items: end;
+  margin-top: 8px;
+}
+
+.terravia-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.terravia-bars {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.bar-rain {
+  width: 44%;
+  background: #4ab6c7;
+  border-radius: 3px 3px 0 0;
+}
+
+.bar-irr {
+  width: 44%;
+  background: #8ab867;
+  border-radius: 3px 3px 0 0;
+}
+
+.terravia-param-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.terravia-param-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.terravia-assumptions {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(216, 185, 137, 0.08);
+  border: 1px solid rgba(216, 185, 137, 0.25);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.terravia-assumptions ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.terravia-assumptions li {
+  margin-bottom: 6px;
+}
+
+/* Responsive Breakpoints (Tablets & Mobile) */
+@media (max-width: 1080px) {
+  .terravia-badge {
+    display: none;
+  }
+
+  .terravia-dock {
+    left: auto;
+    right: 16px;
+    transform: none;
+    max-width: min(440px, calc(100vw - 410px));
+  }
+}
+
+@media (max-width: 768px) {
+  .terravia-topbar {
+    flex-wrap: wrap;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .terravia-mode-nav {
+    order: 3;
+    width: 100%;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .terravia-chapter-rail {
+    right: 8px;
+    padding: 6px 5px;
+    gap: 3px;
+  }
+
+  .terravia-chapter-dot:hover .terravia-chapter-label,
+  .terravia-chapter-dot.is-active .terravia-chapter-label {
+    display: none;
+  }
+
+  .terravia-info-card {
+    left: 8px;
+    bottom: 8px;
+    width: calc(100vw - 56px);
+    padding: 10px 12px;
+  }
+
+  .terravia-dock {
+    left: 8px;
+    right: 54px;
+    bottom: auto;
+    top: 118px;
+    transform: none;
+    max-width: none;
+  }
+
+  .terravia-dock-pill {
+    display: none;
+  }
+
+  .terravia-drawer {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+
+  .terravia-kpi-grid,
+  .terravia-param-grid {
+    grid-template-columns: 1fr;
+  }
+}
