@@ -1,0 +1,22 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>TERRAVIA technical overview</title>
+<rect width="1200" height="420" rx="19" fill="#13262e"/>
+<g font-family="system-ui, sans-serif">
+<text x="54" y="62" fill="#f0b780" font-size="20" font-weight="700"> ARCHITECTURAL AND ENVIRONMENTAL VISUALIZATION</text>
+<text x="54" y="130" fill="#f5faf9" font-size="45" font-weight="700">TERRAVIA</text>
+<rect x="54" y="191" width="336" height="145" rx="14" fill="#203842" stroke="#4d6b71"/>
+<text x="73" y="235" fill="#f0b780" font-size="18" font-weight="700">01</text>
+<text x="73" y="272" fill="#f5faf9" font-size="27" font-weight="700">World assets</text>
+<text x="73" y="304" fill="#c7d6d7" font-size="17">Procedural terrain and GLB</text>
+<path d="M395 263h29l-7 -7m7 7l-7 7" fill="none" stroke="#f0b780" stroke-width="3"/>
+<rect x="432" y="191" width="336" height="145" rx="14" fill="#203842" stroke="#4d6b71"/>
+<text x="451" y="235" fill="#f0b780" font-size="18" font-weight="700">02</text>
+<text x="451" y="272" fill="#f5faf9" font-size="27" font-weight="700">Scene runtime</text>
+<text x="451" y="304" fill="#c7d6d7" font-size="17">R3F renderer and camera paths</text>
+<path d="M773 263h29l-7 -7m7 7l-7 7" fill="none" stroke="#f0b780" stroke-width="3"/>
+<rect x="810" y="191" width="336" height="145" rx="14" fill="#203842" stroke="#4d6b71"/>
+<text x="829" y="235" fill="#f0b780" font-size="18" font-weight="700">03</text>
+<text x="829" y="272" fill="#f5faf9" font-size="27" font-weight="700">Exploration</text>
+<text x="829" y="304" fill="#c7d6d7" font-size="17">Walk, drone and overlays</text>
+<text x="54" y="382" fill="#c7d6d7" font-size="16">Architecture diagram</text>
+</g></svg>

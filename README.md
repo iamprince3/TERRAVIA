@@ -1,5 +1,14 @@
 # TERRAVIA — Photorealistic Interactive Architectural Visualization
 
+A private, independent hospitality visualization study combines a scroll-directed scene sequence with free exploration. The environmental controls explain design choices using explicitly conceptual values.
+
+[Existing cinematic walkthrough](deliverables/recordings/terravia-cinematic-demo.webm) · [Aerial introduction](deliverables/screenshots/scene-01-aerial-intro.png) · [Technical walkthrough](showcase/CASE-STUDY.md)
+
+[![Existing runtime view of the aerial introduction](deliverables/screenshots/scene-01-aerial-intro.png)](deliverables/recordings/terravia-cinematic-demo.webm)
+
+![TERRAVIA architecture](showcase/architecture.svg)
+
+
 **Developer:** Prince Kumar  
 **Reference Site:** Sula Vineyards, Nashik, Maharashtra, India  
 **Status:** Independent Architectural & Environmental Visualization Study (Not an official commercial website)
