@@ -1,0 +1,7 @@
+# Scope, rights and third-party notices
+
+TERRAVIA is Prince Kumar's independent **conceptual** architecture and sustainability visualization. The fictional model draws on general Nashik vineyard/hospitality context, with Sula Vineyards as a publicly named reference only. It is not a commissioned, endorsed, owned, managed or commercial Sula Vineyards project. No official site drawings, real plant or operational records, brand logos, employer-confidential assets or measured infrastructure data are represented as supplied material. The application is not a design, sales, booking or real agricultural control system.
+
+The MIT license covers Prince Kumar's original application software and original engineering documentation. The included original procedurally generated GLB and texture assets are documented in [asset provenance](docs/ASSETS_AND_LICENSING.md). The repository's original visualization screenshots and silent runtime recording are documentary evidence of the independent conceptual model. No rights to third-party brands or site names are granted.
+
+Dependency libraries retain their own licenses. In particular, React, Three.js, React Three Fiber, Drei, Lenis and GSAP are installed separately from their package declarations; GSAP remains subject to its own standard license. The repository does not bundle vendor source distributions, proprietary models or external recorded music. See the asset attribution record and package lockfile.

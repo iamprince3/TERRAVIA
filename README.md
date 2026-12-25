@@ -1,6 +1,6 @@
 # TERRAVIA — Photorealistic Interactive Architectural Visualization
 
-A private, independent hospitality visualization study combines a scroll-directed scene sequence with free exploration. The environmental controls explain design choices using explicitly conceptual values.
+An independent, conceptual hospitality visualization study combines a scroll-directed scene sequence with free exploration. The environmental controls explain design choices using explicitly conceptual values.
 
 [Existing cinematic walkthrough](deliverables/recordings/terravia-cinematic-demo.webm) · [Aerial introduction](deliverables/screenshots/scene-01-aerial-intro.png) · [Technical walkthrough](showcase/CASE-STUDY.md)
 
@@ -10,7 +10,7 @@ A private, independent hospitality visualization study combines a scroll-directe
 
 
 **Developer:** Prince Kumar  
-**Reference Site:** Sula Vineyards, Nashik, Maharashtra, India  
+**Public architectural inspiration (reference only):** Sula Vineyards, Nashik, Maharashtra, India  
 **Status:** Independent Architectural & Environmental Visualization Study (Not an official commercial website)
 
 ---
@@ -34,7 +34,7 @@ A private, independent hospitality visualization study combines a scroll-directe
 
 [Download the cinematic walkthrough (WebM)](deliverables/recordings/terravia-cinematic-demo.webm).
 
-This is an independent study inspired by the site, not commissioned or endorsed by Sula Vineyards. Buildings and sustainability figures are conceptual, not survey or measured operating data.
+This is an independent academic visualization inspired by publicly described Nashik vineyard landscapes. It is not commissioned, endorsed, operated or affiliated with Sula Vineyards. The modeled buildings and sustainability figures are conceptual, not official surveys, company records or measured operating data. The visual assets and silent runtime recording represent the original simulated scene.
 
 ## Key Features
 
@@ -80,3 +80,10 @@ npm run test:e2e
 - [`docs/ASSETS_AND_LICENSING.md`](docs/ASSETS_AND_LICENSING.md) — 3D `.glb` inventory, PBR texture sets, and attribution
 - [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) — Explicit scope boundaries and technical trade-offs
 - [`docs/FINAL_VALIDATION_REPORT.md`](docs/FINAL_VALIDATION_REPORT.md) — Post-build automated test & visual QA verification
+
+## Restore and rights
+
+Clone this repository or use GitHub **Code > Download ZIP**, extract it into a fresh directory, and follow the installation steps above using a compatible Node/Python environment. The original app source, lockfile, deterministic asset scripts, all eight native GLB assets, 32 texture maps and existing runtime evidence are retained. The Dec 16 validation results are historical observed results; the public-edition audit reran asset validation only, not the full browser suite. See [last recorded validation](docs/FINAL_VALIDATION_REPORT.md).
+
+Original software: [MIT](LICENSE). [Rights, affiliation and dependency notices](NOTICE.md).
+
