@@ -87,3 +87,12 @@ Clone this repository or use GitHub **Code > Download ZIP**, extract it into a f
 
 Original software: [MIT](LICENSE). [Rights, affiliation and dependency notices](NOTICE.md).
 
+
+
+## Corporate technical portfolio
+
+New professional portfolio report and editable animated presentation. Original implementation and earlier evidence remain unchanged.
+
+- [PDF report (7 pages)](Documentation/Corporate_Portfolio/TERRAVIA_Corporate_Engineering_Report.pdf)
+- [PowerPoint (8 slides, native Fade)](Documentation/Corporate_Portfolio/TERRAVIA_Corporate_Engineering_Presentation.pptx)
+- [Portfolio evidence index and checksums](Documentation/Corporate_Portfolio/README.md)
