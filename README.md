@@ -96,3 +96,12 @@ New professional portfolio report and editable animated presentation. Original i
 - [PDF report (7 pages)](Documentation/Corporate_Portfolio/TERRAVIA_Corporate_Engineering_Report.pdf)
 - [PowerPoint (8 slides, native Fade)](Documentation/Corporate_Portfolio/TERRAVIA_Corporate_Engineering_Presentation.pptx)
 - [Portfolio evidence index and checksums](Documentation/Corporate_Portfolio/README.md)
+
+
+## Reproduction reference index
+
+Vite/Playwright/Vitest config; avoid photorealism/production guarantees.
+
+- Project-specific technical documentation: [Documentation/Industrial_SOP/TERRAVIA_README_SOP.md](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/Documentation/Industrial_SOP/TERRAVIA_README_SOP.md)
+- Dependency/installation manifest: [package-lock.json](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/package-lock.json)
+- Dependency/installation manifest: [package.json](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/package.json)
