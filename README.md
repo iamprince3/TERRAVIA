@@ -105,3 +105,18 @@ Vite/Playwright/Vitest config; avoid photorealism/production guarantees.
 - Project-specific technical documentation: [Documentation/Industrial_SOP/TERRAVIA_README_SOP.md](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/Documentation/Industrial_SOP/TERRAVIA_README_SOP.md)
 - Dependency/installation manifest: [package-lock.json](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/package-lock.json)
 - Dependency/installation manifest: [package.json](https://github.com/iamprince3/TERRAVIA/blob/d1e2b8380c087ef1a8660779dfc3d3dbd703d746/package.json)
+
+
+## Selected original runtime screenshots
+
+These previously published frames are actual captures of the original interactive architectural web experience, not photographs of the site. They illustrate software visualization and conceptual environmental systems rather than measured building performance. Existing full-resolution screenshot links and walkthrough remain available above.
+
+| Runtime scene | Runtime scene |
+|---|---|
+| **Courtyard arrival** | **Vineyard terraces** |
+| ![Original browser runtime: Courtyard arrival](deliverables/screenshots/scene-03-courtyard-arrival.png) | ![Original browser runtime: Vineyard terraces](deliverables/screenshots/scene-04-vineyard-terraces.png) |
+| **Concept interior** | **Sustainable solar overlays** |
+| ![Original browser runtime: Concept interior](deliverables/screenshots/scene-06-conceptual-interior.png) | ![Original browser runtime: Sustainable solar overlays](deliverables/screenshots/scene-08-sustainable-solar-overlays.png) |
+| **Night lighting** | **Engineering workspace** |
+| ![Original browser runtime: Night lighting](deliverables/screenshots/scene-10-night-lighting.png) | ![Original browser runtime: Engineering workspace](deliverables/screenshots/engineering-workspace.png) |
+
